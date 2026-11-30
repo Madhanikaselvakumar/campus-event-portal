@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Campus Events</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navbar"></div>
+<main class="container">
+  <h2>Admin Dashboard</h2>
+  <div class="stats">
+    <div class="stat"><span id="stat-events">0</span>Total events</div>
+    <div class="stat"><span id="stat-regs">0</span>Total registrations</div>
+  </div>
+
+  <section class="panel">
+    <h3 id="form-title">Create Event</h3>
+    <form id="event-form" class="two-col">
+      <input type="hidden" id="edit-id">
+      <div><label>Title</label><input type="text" id="e-title"></div>
+      <div><label>Category</label>
+        <select id="e-cat"><option value="fest">Fest</option><option value="workshop">Workshop</option>
+        <option value="seminar">Seminar</option><option value="competition">Competition</option></select></div>
+      <div><label>Date</label><input type="date" id="e-date"></div>
+      <div><label>Time</label><input type="time" id="e-time"></div>
+      <div><label>Venue</label><input type="text" id="e-venue"></div>
+      <div><label>Registration limit (seats)</label><input type="number" id="e-limit" min="1"></div>
+      <div class="full"><label>Eligibility criteria</label><input type="text" id="e-elig"></div>
+      <div class="full"><label>Image URL (optional, https://...)</label><input type="url" id="e-image"></div>
+      <div class="full"><label>Description</label><textarea id="e-desc" rows="3"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Save Event</button>
+        <button class="btn outline-dark" type="button" id="cancel-edit">Clear</button></div>
+    </form>
+  </section>
+
+  <section class="panel"><h3>Seats filled per event</h3><div id="chart"></div></section>
+
+  <section class="panel"><h3>Manage events</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Title</th><th>Date</th><th>Category</th><th>Seats</th><th>Actions</th></tr></thead>
+      <tbody id="event-rows"></tbody></table></div>
+  </section>
+
+  <section class="panel"><h3>Participants</h3>
+    <select id="p-event"></select>
+    <button class="btn small" id="export-btn">Export CSV</button>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Reg ID</th><th>Name</th><th>Reg No</th><th>Email</th><th>Phone</th></tr></thead>
+      <tbody id="p-rows"></tbody></table></div>
+  </section>
+</main>
+<div id="footer"></div>
+<script src="js/storage.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

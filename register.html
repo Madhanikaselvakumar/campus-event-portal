@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Campus Events</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navbar"></div>
+<main class="container narrow">
+  <!-- Registration form (shown only when the URL has ?id=...) -->
+  <section id="form-section" class="panel" style="display:none">
+    <div id="event-summary"></div>
+    <form id="reg-form">
+      <label>Full name</label><input type="text" id="r-name" required>
+      <label>Registration number (8 digits)</label><input type="text" id="r-reg" maxlength="8" required>
+      <label>Email</label><input type="email" id="r-email" required>
+      <label>Phone (10 digits)</label><input type="tel" id="r-phone" maxlength="10" required>
+      <button class="btn" type="submit">Confirm Registration</button>
+    </form>
+  </section>
+
+  <!-- Confirmation slip (this is the part that gets printed) -->
+  <section id="slip" class="panel" style="display:none">
+    <h2>🎟️ Confirmation Slip</h2>
+    <div id="slip-body"></div>
+    <button class="btn" id="print-btn">Print / Download</button>
+  </section>
+
+  <!-- My Registrations -->
+  <section id="mine" class="panel">
+    <h2>My Registrations</h2>
+    <div id="my-list"></div>
+  </section>
+</main>
+<div id="footer"></div>
+<script src="js/storage.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

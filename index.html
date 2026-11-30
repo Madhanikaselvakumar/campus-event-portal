@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Campus Events</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="navbar"></div>
+<header class="hero">
+  <h1>Campus Event Management &amp; Registration Portal</h1>
+  <p>Discover fests, workshops, seminars and competitions. Register in seconds.</p>
+  <a class="btn" href="events.html">Browse Events</a>
+  <a class="btn outline" href="login.html">Login / Sign up</a>
+</header>
+<main class="container">
+  <h2>Upcoming events</h2>
+  <div class="grid" id="home-events"></div>
+  <h2 style="margin-top:30px">Find us on campus</h2>
+  <iframe class="map" id="campus-map" title="Campus map"></iframe>
+  <a class="btn" id="campus-nav" target="_blank" rel="noopener">🧭 Navigate to campus</a>
+</main>
+<div id="footer"></div>
+<script src="js/storage.js"></script>
+<script>
+  // Show the 3 nearest events on the home page (uses helpers from storage.js)
+  document.addEventListener("DOMContentLoaded", function () {
+    const next = getEvents().sort(function (a, b) { return a.date.localeCompare(b.date); }).slice(0, 3);
+    document.getElementById("home-events").innerHTML = next.map(function (e) {
+      return '<div class="card"><span class="tag ' + e.category + '">' + e.category + "</span><h3>" + escapeHtml(e.title) +
+        "</h3><p>" + escapeHtml(e.description) + '</p><p class="meta">📅 ' + formatDate(e.date) + " · 📍 " + escapeHtml(e.venue) +
+        '</p><a class="btn" href="events.html">View all</a></div>';
+    }).join("");
+    // Campus map + live navigation link (helpers come from storage.js)
+    document.getElementById("campus-map").src = mapEmbedUrl("Main Gate");
+    document.getElementById("campus-nav").href = directionsUrl("Main Gate");
+  });
+</script>
+</body>
+</html>
